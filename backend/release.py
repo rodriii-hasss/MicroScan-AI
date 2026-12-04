@@ -20,4 +20,4 @@ def status(base=BASE):
                     if type(v) not in (float,int) or not math.isfinite(v) or v<0 or (k!='processing_ms' and v>1):raise ValueError('Invalid metric')
             summary={'samples':60,'segmentation':metrics}
         except (ValueError,TypeError,KeyError,OSError): invalid=True
-    return {'version':'1.0','files':files,'final_summary':summary,'invalid_report':invalid,'report_available':bool(summary and files['final_html']),'mode':'local simulation'}
+    return {'version':'1.1','files':files,'final_summary':summary,'invalid_report':invalid,'report_available':bool(summary and files['final_html']),'mode':'local simulation'}

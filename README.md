@@ -120,3 +120,6 @@ git push -u origin main
 ```
 
 If a repository already exists, inspect `git remote -v` and keep its correct remote. Do not force push. If previously tracked private files or weights are present, stop and review the history before publishing. The code patch does not create a remote repository or deploy a website.
+
+## v1.1 — Private cloud demo
+See [deployment guide / guía de despliegue](deploy/README.md) for local Docker Desktop testing and private HTTPS deployment on a VPS. Models, datasets and reports are mounted separately; no secrets or scientific files are baked into the container. Do not expose the Python server directly to the Internet.

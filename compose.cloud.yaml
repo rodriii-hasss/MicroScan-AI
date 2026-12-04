@@ -1,0 +1,24 @@
+services:
+  app:
+    environment:
+      MICROSCAN_ORIGIN: 'https://${MICROSCAN_DOMAIN:?Configure MICROSCAN_DOMAIN}'
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      MICROSCAN_DOMAIN: '${MICROSCAN_DOMAIN:?Configure MICROSCAN_DOMAIN}'
+      MICROSCAN_USER: '${MICROSCAN_USER:?Configure MICROSCAN_USER}'
+      MICROSCAN_HASH: '${MICROSCAN_HASH:?Configure MICROSCAN_HASH}'
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

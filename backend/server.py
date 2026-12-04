@@ -1,4 +1,6 @@
 import json
+import os
+import cloud
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -15,9 +17,16 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(data, bytes):
             data = json.dumps(data, allow_nan=False).encode('utf-8')
         self.send_response(status); self.send_header('Content-Type', mime)
-        self.send_header('Content-Length', str(len(data))); self.send_header('X-Content-Type-Options', 'nosniff'); self.end_headers(); self.wfile.write(data)
+        self.send_header('Content-Length', str(len(data))); self.send_header('X-Content-Type-Options', 'nosniff')
+        if cloud.CLOUD:
+            self.send_header('Cache-Control','no-store')
+            self.send_header('X-Frame-Options','DENY')
+            self.send_header('Referrer-Policy','no-referrer')
+        self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         path = urlparse(self.path).path
+        if cloud.CLOUD and not cloud.allowed(self.headers,path,'GET'):
+            self.send_data({'error':'Solicitud de otro origen rechazada.'},403); return
         if path == '/api/project/status':
             self.send_data(release.status()); return
         if path == '/final-report':
@@ -78,6 +87,17 @@ class Handler(BaseHTTPRequestHandler):
             self.send_data({'error':'Ruta no encontrada'},404); return
         name,mime=files[path]; self.send_data((ROOT/name).read_bytes(),mime=mime)
     def do_POST(self):
+        if cloud.CLOUD:
+            if not cloud.allowed(self.headers,urlparse(self.path).path,'POST'):
+                self.send_data({'error':'Solicitud de otro origen rechazada.'},403); return
+            if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[])) > 1:
+                self.send_data({'error':'Codificación de solicitud no admitida.'},400); return
+            try: size=int(self.headers.get('Content-Length','0'))
+            except ValueError: size=-1
+            if size < 0 or size > cloud.MAX_BODY:
+                self.send_data({'error':'Tamaño de solicitud inválido.'},413); return
+            if self.path in ('/api/analyze','/api/advanced') and self.headers.get_content_type() != 'application/json':
+                self.send_data({'error':'Se requiere application/json.'},415); return
         if self.path=='/api/research/sync':
             try: self.send_data(research.sync())
             except Exception: self.send_data({'error':'No se pudo sincronizar el registro.'},500)
@@ -113,7 +133,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send_data({'error':'No se pudo procesar la imagen.'},500)
 
 if __name__ == '__main__':
-    print('MicroScan AI: http://127.0.0.1:8000', flush=True)
-    with ThreadingHTTPServer(('127.0.0.1',8000), Handler) as server:
+    host='0.0.0.0' if cloud.CLOUD else '127.0.0.1'
+    port=int(os.getenv('PORT','8000')) if cloud.CLOUD else 8000
+    if cloud.CLOUD:
+        import cv2
+        cv2.setNumThreads(1)
+    server_class=cloud.BoundedServer if cloud.CLOUD else ThreadingHTTPServer
+    print(f'MicroScan AI: http://{host}:{port}', flush=True)
+    with server_class((host,port), Handler) as server:
         try: server.serve_forever()
         except KeyboardInterrupt: print('Servidor detenido.', flush=True)

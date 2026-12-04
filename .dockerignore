@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+**/*.pth
+**/*.pt
+datasets
+models
+reports
+research_data
+*.zip
+*.sqlite3*
