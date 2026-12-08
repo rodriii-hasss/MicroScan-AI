@@ -13,3 +13,9 @@ reports
 research_data
 *.zip
 *.sqlite3*
+
+MicroScan-AI-fondo-animado*
+*.log
+*.bak
+*.pem
+*.key

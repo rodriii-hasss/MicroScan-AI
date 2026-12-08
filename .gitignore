@@ -14,3 +14,12 @@ research_data/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+
+/MicroScan-AI-fondo-animado/
+/MicroScan-AI-fondo-animado-v2/
+/MicroScan-AI-fondo-animado-v3/
+*.zip
+*.log
+*.bak
+*.pem
+*.key

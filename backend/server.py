@@ -27,6 +27,21 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if cloud.CLOUD and not cloud.allowed(self.headers,path,'GET'):
             self.send_data({'error':'Solicitud de otro origen rechazada.'},403); return
+        # MICROSCAN_BIOMEDICAL_FIELD_V1
+        if path in ('/biomedical-field','/biomedical-field.css','/biomedical-field.js'):
+            name,mime={'/biomedical-field':('biomedical-field.html','text/html; charset=utf-8'),'/biomedical-field.css':('biomedical-field.css','text/css; charset=utf-8'),'/biomedical-field.js':('biomedical-field.js','text/javascript; charset=utf-8')}[path]
+            self.send_data((ROOT/name).read_bytes(),mime=mime); return
+        # MICROSCAN_BIOMEDICAL_V1
+        if path == '/api/biomedical/status':
+            try:
+                from biomedical import status
+                self.send_data(status())
+            except Exception:
+                self.send_data({'error':'Informe biomédico no disponible.'},500)
+            return
+        if path in ('/biomedical','/biomedical.css','/biomedical.js'):
+            name,mime={'/biomedical':('biomedical.html','text/html; charset=utf-8'),'/biomedical.css':('biomedical.css','text/css; charset=utf-8'),'/biomedical.js':('biomedical.js','text/javascript; charset=utf-8')}[path]
+            self.send_data((ROOT/name).read_bytes(),mime=mime); return
         if path == '/api/project/status':
             self.send_data(release.status()); return
         if path == '/final-report':
@@ -98,6 +113,42 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_data({'error':'Tamaño de solicitud inválido.'},413); return
             if self.path in ('/api/analyze','/api/advanced') and self.headers.get_content_type() != 'application/json':
                 self.send_data({'error':'Se requiere application/json.'},415); return
+        # MICROSCAN_BBBC041_V2
+        if self.path=='/api/biomedical-field/detect':
+            if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[])) != 1:
+                self.send_data({'error':'Codificación de solicitud inválida.'},400); return
+            if self.headers.get_content_type() != 'application/json':
+                self.send_data({'error':'Se requiere application/json.'},415); return
+            try:
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=12*1024*1024:
+                    self.send_data({'error':'Solicitud demasiado grande o vacía.'},413); return
+                from erythrocyte_detector import proposals
+                self.send_data(proposals(json.loads(self.rfile.read(size))))
+            except (ValueError,KeyError,TypeError,OverflowError):
+                self.send_data({'error':'Imagen o solicitud inválida.'},400)
+            except Exception:
+                self.send_data({'error':'No se pudo completar la detección.'},500)
+            return
+        if self.path=='/api/biomedical/analyze':
+            # Retain the existing origin and cloud request checks above.
+            if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[])) != 1:
+                self.send_data({'error':'Codificación de solicitud inválida.'},400); return
+            if self.headers.get_content_type() != 'application/json':
+                self.send_data({'error':'Se requiere application/json.'},415); return
+            try:
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=12*1024*1024:
+                    self.send_data({'error':'Solicitud demasiado grande o vacía.'},413); return
+                from biomedical import infer
+                self.send_data(infer(json.loads(self.rfile.read(size))))
+            except FileNotFoundError:
+                self.send_data({'error':'Modelo biomédico no instalado.'},503)
+            except (ValueError,KeyError,TypeError,OverflowError):
+                self.send_data({'error':'Imagen o solicitud inválida. Verifica el formato y la confirmación de muestra.'},400)
+            except Exception:
+                self.send_data({'error':'No se pudo completar el análisis biomédico.'},500)
+            return
         if self.path=='/api/research/sync':
             try: self.send_data(research.sync())
             except Exception: self.send_data({'error':'No se pudo sincronizar el registro.'},500)

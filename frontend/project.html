@@ -1,1 +1,137 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MicroScan AI | Project Center</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/release.css"><link rel="icon" href="/icon.svg" type="image/svg+xml"><script defer src="/release.js"></script><script defer src="/project.js"></script></head><body><aside><div class="brand">◉ MicroScan <b>AI</b></div><nav aria-label="Modules"><a href="/" data-en="Laboratory">Laboratorio</a><a href="/virtual" data-en="Virtual microscope">Microscopio virtual</a><a href="/advanced" data-en="Advanced AI">IA avanzada</a><a href="/autonomous" data-en="Autonomous scanning">Escaneo autónomo</a><a href="/research" data-en="Research registry">Registro científico</a><a href="/project" aria-current="page" data-en="Project center">Centro del proyecto</a></nav><div class="aside-foot">V1.1 · RESEARCH PROTOTYPE</div></aside><main><header><div><div class="eyebrow">MICROSCAN AI / RELEASE 1.1</div><h1 data-en="Scientific project center">Centro del proyecto científico</h1><p data-en="Local research prototype · BBBC038 · reproducible evaluation">Prototipo local de investigación · BBBC038 · evaluación reproducible</p></div><div class="lang-control"><button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false" class="secondary">EN</button></div></header><section class="panel"><h2 data-en="Research modules">Módulos de investigación</h2><div class="project-grid"><a href="/" data-en="Image analysis and rule-based research assistant">Análisis de imágenes y agente científico de reglas</a><a href="/virtual" data-en="Virtual microscope">Microscopio virtual</a><a href="/advanced" data-en="Neural segmentation and entropy">Segmentación neuronal y entropía</a><a href="/autonomous" data-en="Simulated autonomous acquisition">Adquisición autónoma simulada</a><a href="/research" data-en="Local experiment registry">Registro local de experimentos</a></div></section><section class="panel"><h2 data-en="Local files">Archivos locales</h2><p data-en="Presence only; this does not certify model quality or provenance.">Solo presencia de archivos; no certifica calidad ni procedencia de los modelos.</p><p id="status" role="status" aria-live="polite"></p><ul id="files" class="file-list"></ul><button id="refresh" data-en="Refresh status">Actualizar estado</button></section><section class="panel"><h2 data-en="Final evaluation">Evaluación final</h2><p id="finalStatus"></p><div class="table-wrap"><table><thead><tr><th data-en="Method">Método</th><th>IoU</th><th>Dice</th><th>ms</th></tr></thead><tbody id="metrics"></tbody></table></div><a id="report" class="release-link" href="/final-report" hidden data-en="Open final report (English)">Abrir informe final (inglés)</a></section><section class="panel project-note"><h2 data-en="Scientific scope">Alcance científico</h2><p data-en="Archived image replay, not physical instrument control. Predictive entropy is not calibrated uncertainty. Image-level holdout does not ensure biological independence. Not for clinical use. Only navigation and this center are bilingual.">Exploración de imágenes archivadas, no control instrumental físico. La entropía predictiva no es incertidumbre calibrada. La prueba por imagen no garantiza independencia biológica. No apto para uso clínico. Solo el menú y este centro son bilingües.</p><p><a class="release-link" href="https://bbbc.broadinstitute.org/BBBC038">BBBC038 dataset</a></p></section></main></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MicroScan AI | Project Center</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/release.css"><link rel="icon" href="/icon.svg" type="image/svg+xml"><script defer src="/release.js"></script><script defer src="/project.js"></script>
+<!-- MICROSCAN_BIO_V1:CSS_START -->
+<style id="ms-bio-styles">
+/* MicroScan visual v3: only decorative surfaces; no scientific canvas rules. */
+body.ms-bio-active { isolation:isolate; }
+#ms-bio-canvas {
+  position:fixed!important; inset:0!important; width:100vw!important; height:100vh!important;
+  max-width:none!important; max-height:none!important; margin:0!important; padding:0!important;
+  border:0!important; border-radius:0!important; display:block!important;
+  z-index:-1!important; pointer-events:none!important; background:transparent!important;
+}
+body.ms-bio-active .ms-bio-surface { background-color:var(--ms-bio-surface-color)!important; }
+body.ms-bio-active main > header h1 { text-shadow:0 2px 14px #06101e; }
+body.ms-bio-active aside nav a[aria-current="page"] { box-shadow:inset 3px 0 #5eead4; }
+.ms-bio-toggle {
+  display:block; box-sizing:border-box; width:100%; margin:12px 0 4px; padding:8px 10px;
+  font:inherit; font-size:12px; line-height:1.4; border:1px solid #355567;
+  background:#102638; color:#bce8e7; border-radius:7px; cursor:pointer; text-align:left;
+}
+.ms-bio-toggle:focus-visible { outline:2px solid #5eead4; outline-offset:3px; }
+@media print {
+  #ms-bio-canvas,.ms-bio-toggle {display:none!important}
+  body.ms-bio-active .ms-bio-surface {background-color:transparent!important;}
+  body.ms-bio-active main > header h1 {text-shadow:none;}
+}
+
+</style>
+<!-- MICROSCAN_BIO_V1:CSS_END -->
+</head><body><aside><div class="brand">◉ MicroScan <b>AI</b></div><nav aria-label="Modules"><a href="/" data-en="Laboratory">Laboratorio</a><a href="/virtual" data-en="Virtual microscope">Microscopio virtual</a><a href="/advanced" data-en="Advanced AI">IA avanzada</a><a href="/autonomous" data-en="Autonomous scanning">Escaneo autónomo</a><a href="/research" data-en="Research registry">Registro científico</a><a href="/project" aria-current="page" data-en="Project center">Centro del proyecto</a><a href="/biomedical" data-en="Biomedical analysis">Análisis biomédico</a></nav><div class="aside-foot">V1.1 · RESEARCH PROTOTYPE</div></aside><main><header><div><div class="eyebrow">MICROSCAN AI / RELEASE 1.1</div><h1 data-en="Scientific project center">Centro del proyecto científico</h1><p data-en="Local research prototype · BBBC038 · reproducible evaluation">Prototipo local de investigación · BBBC038 · evaluación reproducible</p></div><div class="lang-control"><button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false" class="secondary">EN</button></div></header><section class="panel"><h2 data-en="Research modules">Módulos de investigación</h2><div class="project-grid"><a href="/" data-en="Image analysis and rule-based research assistant">Análisis de imágenes y agente científico de reglas</a><a href="/virtual" data-en="Virtual microscope">Microscopio virtual</a><a href="/advanced" data-en="Neural segmentation and entropy">Segmentación neuronal y entropía</a><a href="/autonomous" data-en="Simulated autonomous acquisition">Adquisición autónoma simulada</a><a href="/research" data-en="Local experiment registry">Registro local de experimentos</a></div></section><section class="panel"><h2 data-en="Local files">Archivos locales</h2><p data-en="Presence only; this does not certify model quality or provenance.">Solo presencia de archivos; no certifica calidad ni procedencia de los modelos.</p><p id="status" role="status" aria-live="polite"></p><ul id="files" class="file-list"></ul><button id="refresh" data-en="Refresh status">Actualizar estado</button></section><section class="panel"><h2 data-en="Final evaluation">Evaluación final</h2><p id="finalStatus"></p><div class="table-wrap"><table><thead><tr><th data-en="Method">Método</th><th>IoU</th><th>Dice</th><th>ms</th></tr></thead><tbody id="metrics"></tbody></table></div><a id="report" class="release-link" href="/final-report" hidden data-en="Open final report (English)">Abrir informe final (inglés)</a></section><section class="panel project-note"><h2 data-en="Scientific scope">Alcance científico</h2><p data-en="Archived image replay, not physical instrument control. Predictive entropy is not calibrated uncertainty. Image-level holdout does not ensure biological independence. Not for clinical use. Only navigation and this center are bilingual.">Exploración de imágenes archivadas, no control instrumental físico. La entropía predictiva no es incertidumbre calibrada. La prueba por imagen no garantiza independencia biológica. No apto para uso clínico. Solo el menú y este centro son bilingües.</p><p><a class="release-link" href="https://bbbc.broadinstitute.org/BBBC038">BBBC038 dataset</a></p></section></main>
+<!-- MICROSCAN_BIO_V1:JS_START -->
+<script id="ms-bio-script">
+/* MicroScan visual v3 — procedural decorative organisms, not scientific imagery. */
+(() => {
+  'use strict';
+  if (document.getElementById('ms-bio-canvas')) return;
+  const body = document.body;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  canvas.id = 'ms-bio-canvas'; canvas.setAttribute('aria-hidden','true');
+  const ctx = canvas.getContext('2d', {alpha:true});
+  if (!ctx) return;
+  const TAU = Math.PI*2;
+  const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+  let seed=74629;
+  const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+  let w=1,h=1,raf=0,last=0,t=0,enabled=true;
+  const surfaces=[];
+  try { enabled=localStorage.getItem('microscan.visual.v3')!=='off'; } catch (_) {}
+  const toggle=document.createElement('button');
+  toggle.type='button';toggle.className='ms-bio-toggle';
+  const label=()=>{
+    toggle.setAttribute('aria-pressed',String(enabled));
+    toggle.textContent=enabled ? 'Fondo microscópico: activo' : 'Fondo microscópico: desactivado';
+    if(enabled && reduced.matches) toggle.textContent='Fondo microscópico: estático';
+  };
+  // Only lighten dark opaque layout surfaces, never sample images, masks or result cards.
+  function prepareSurfaces(){
+    const targets=document.querySelectorAll('body > aside, body > main, main .panel, main .bio-panel');
+    targets.forEach(el=>{
+      const st=getComputedStyle(el);
+      if(st.backgroundImage!=='none')return;
+      const m=st.backgroundColor.match(/^rgba?\(([^)]+)\)$/);
+      if(!m)return;
+      const v=m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+      if(v.length<3||v.some(n=>!Number.isFinite(n))||Math.max(...v.slice(0,3))>105||(v.length===4&&v[3]<.9))return;
+      const a=el.matches('aside')?.94:el.matches('main')?.16:.84;
+      el.style.setProperty('--ms-bio-surface-color',`rgba(${v.slice(0,3).join(',')},${a})`);
+      el.classList.add('ms-bio-surface');surfaces.push(el);
+    });
+  }
+  // Small pre-rendered sprites keep the animation cheap on ordinary CPUs.
+  function sprite(kind,hue){
+    const c=document.createElement('canvas');c.width=c.height=320;
+    const g=c.getContext('2d');g.translate(160,160);
+    const r=kind===1?72:84;
+    const halo=g.createRadialGradient(0,0,r*.42,0,0,155);
+    halo.addColorStop(0,`hsla(${hue},85%,50%,.19)`);halo.addColorStop(.65,`hsla(${hue},90%,45%,.07)`);halo.addColorStop(1,'transparent');
+    g.fillStyle=halo;g.fillRect(-160,-160,320,320);
+    g.save(); if(kind===1)g.scale(1.24,.68);
+    const shape=()=>{g.beginPath();for(let i=0;i<=100;i++){const a=i/100*TAU;const rr=r*(1+.04*Math.sin(a*5)+.025*Math.cos(a*9));const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();};
+    if(kind!==1){
+      const n=kind===2?34:18;
+      for(let i=0;i<n;i++){
+        const a=i/n*TAU;const len=19+rand()*26;
+        g.beginPath();g.moveTo(Math.cos(a)*r*.96,Math.sin(a)*r*.96);
+        g.quadraticCurveTo(Math.cos(a+.12)*(r+len*.65),Math.sin(a+.12)*(r+len*.65),Math.cos(a+.22)*(r+len),Math.sin(a+.22)*(r+len));
+        g.strokeStyle=`hsla(${hue+12},84%,65%,${.22+rand()*.28})`;g.lineWidth=1.4+rand()*2.5;g.stroke();
+      }
+    }
+    const fill=g.createRadialGradient(-r*.36,-r*.4,2,0,0,r*1.13);
+    fill.addColorStop(0,`hsla(${hue+18},78%,64%,.64)`);fill.addColorStop(.52,`hsla(${hue},74%,35%,.60)`);fill.addColorStop(.82,`hsla(${hue+7},88%,49%,.74)`);fill.addColorStop(1,`hsla(${hue},85%,22%,.22)`);
+    shape();g.fillStyle=fill;g.fill();g.strokeStyle=`hsla(${hue+10},90%,75%,.69)`;g.lineWidth=2;g.stroke();g.save();shape();g.clip();
+    for(let i=0;i<85;i++){const a=rand()*TAU,rr=Math.sqrt(rand())*r*.91;g.beginPath();g.arc(Math.cos(a)*rr,Math.sin(a)*rr,1+rand()*4,0,TAU);g.fillStyle=`hsla(${hue+rand()*38},80%,${35+rand()*36}%,${.12+rand()*.25})`;g.fill();}
+    const nucleus=g.createRadialGradient(-12,-14,1,5,4,r*.48);nucleus.addColorStop(0,`hsla(${hue+45},90%,73%,.7)`);nucleus.addColorStop(.6,`hsla(${hue+25},78%,40%,.5)`);nucleus.addColorStop(1,'transparent');g.fillStyle=nucleus;g.beginPath();g.arc(2,4,r*.48,0,TAU);g.fill();
+    g.restore();g.restore();return c;
+  }
+  const sprites=[sprite(0,174),sprite(1,199),sprite(2,216),sprite(0,158)];
+  const organisms=[
+    {x:.82,y:.35,s:.50,a:.72,k:0,p:0}, {x:.94,y:.82,s:.41,a:.54,k:2,p:2},
+    {x:.57,y:.87,s:.33,a:.53,k:1,p:4}, {x:.40,y:.17,s:.24,a:.39,k:3,p:5},
+    {x:.16,y:.65,s:.31,a:.40,k:1,p:1}, {x:.68,y:.56,s:.18,a:.34,k:2,p:3},
+    {x:.27,y:.98,s:.27,a:.35,k:0,p:6}
+  ];
+  const dots=Array.from({length:68},()=>({x:rand(),y:rand(),r:.5+rand()*1.8,p:rand()*TAU,v:1+rand()*5}));
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const glow=ctx.createRadialGradient(w*.83,h*.47,0,w*.83,h*.47,Math.max(w,h)*.68);
+    glow.addColorStop(0,'rgba(12,92,105,.32)');glow.addColorStop(.55,'rgba(6,39,66,.16)');glow.addColorStop(1,'rgba(3,12,24,.08)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+    const scale=clamp(Math.min(w,h),360,1000);
+    for(const o of organisms){
+      const size=scale*o.s;const x=w*o.x+Math.sin(t*.32+o.p)*22,y=h*o.y+Math.cos(t*.23+o.p)*17;
+      ctx.save();ctx.globalAlpha=o.a;ctx.translate(x,y);ctx.rotate(o.p*.6+t*.035*(o.k%2?1:-1));
+      ctx.drawImage(sprites[o.k],-size/2,-size/2,size,size);ctx.restore();
+    }
+    for(const p of dots){const x=(p.x*w+t*p.v)%w,y=p.y*h+Math.sin(t*.4+p.p)*12;ctx.fillStyle=`rgba(119,222,224,${.12+.20*(.5+.5*Math.sin(t+p.p))})`;ctx.beginPath();ctx.arc(x,y,p.r,0,TAU);ctx.fill();}
+  }
+  function resize(){
+    w=Math.max(1,innerWidth);h=Math.max(1,innerHeight);
+    const dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1800000/(w*h)));
+    canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
+    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);if(enabled)draw();
+  }
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
+  function frame(now){raf=0;if(!enabled||document.hidden||reduced.matches)return;if(!last||now-last>=40){t+=last?Math.min(.12,(now-last)/1000):0;last=now;draw();}raf=requestAnimationFrame(frame);}
+  function refresh(){stop();label();body.classList.toggle('ms-bio-active',enabled);canvas.style.visibility=enabled?'visible':'hidden';if(!enabled||document.hidden)return;resize();if(!reduced.matches)raf=requestAnimationFrame(frame);}
+  body.prepend(canvas);prepareSurfaces();
+  const aside=document.querySelector('body > aside');if(aside)aside.append(toggle);
+  toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('microscan.visual.v3',enabled?'on':'off');}catch(_){}refresh();});
+  window.addEventListener('resize',()=>{if(enabled)resize();},{passive:true});
+  document.addEventListener('visibilitychange',refresh);
+  if(reduced.addEventListener)reduced.addEventListener('change',refresh);else reduced.addListener(refresh);
+  refresh();
+})();
+
+</script>
+<!-- MICROSCAN_BIO_V1:JS_END -->
+</body></html>
